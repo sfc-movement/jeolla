@@ -752,27 +752,29 @@ footer{grid-column:1/-1}
 .lect.tbd .lc .lx{align-items:center}.lect.tbd .lc .tag{margin:0;font-size:15px;padding:5px 14px 4px}
 @media(min-width:1024px){.lect.tbd .lc{min-height:88px}.lect.tbd .lc .tag{font-size:17px}}
 
-/* 타임테이블 PC: 시간 눈금에 맞춘 달력형 (09:00~23:00, 1분=1.4px) */
+/* 타임테이블 PC: 시간 눈금에 맞춘 달력형 (각 칸의 --y·--h는 시각을 px로 바꾼 값. 9~10시는 1시간=140px, 그 뒤 1시간=72px) */
 .axis,.gap{display:none}
 .day>.gap:first-child+.row{border-top:0}
 @media(min-width:1024px){
-.board{--k:1.4px;--H:62px;grid-template-columns:52px repeat(3,minmax(0,1fr));column-gap:14px}
-.board>.axis{display:block;grid-column:1;position:relative;height:calc(var(--H) + 840*var(--k))}
-.axis span{position:absolute;right:0;top:calc(var(--H) + (var(--s) - 540)*var(--k) - 8px);font:700 12.5px "Paperlogy",sans-serif;color:var(--sub);font-variant-numeric:tabular-nums}
-.board>.day{position:relative;height:calc(var(--H) + 840*var(--k));background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px calc(60*var(--k))) 0 var(--H)/100% calc(100% - var(--H)) no-repeat}
-.board .day::before{height:46px;box-sizing:border-box;margin:0 0 calc(var(--H) - 46px);padding:12px 14px 0;font-size:17px}
-.board .row,.board .gap{position:absolute;left:0;right:0;top:calc(var(--H) + (var(--s) - 540)*var(--k) + 1px);height:calc((var(--e) - var(--s))*var(--k) - 3px);box-sizing:border-box;margin:0;overflow:hidden}
-.board .row{display:block;padding:7px 10px;border:1px solid var(--line);border-left:4px solid var(--dc);border-radius:8px;background:#fffdf8}
-.board .row.hl{margin:0;padding:7px 10px;background:#f8ead3;border-color:#efd9b5;border-left-color:var(--dc)}
-.board .row>div:first-child{float:left;margin-right:8px}
+.board{--H:64px;--T:1076px;grid-template-columns:58px repeat(3,minmax(0,1fr));column-gap:14px}
+.board>.axis{display:block;grid-column:1;position:relative;height:calc(var(--H) + var(--T))}
+.axis span{position:absolute;right:2px;top:calc(var(--H) + var(--y) - 9px);font:700 14px "Paperlogy",sans-serif;color:var(--sub);font-variant-numeric:tabular-nums}
+.board>.day{position:relative;height:calc(var(--H) + var(--T))}
+.board .day::before{height:50px;box-sizing:border-box;margin:0 0 calc(var(--H) - 50px);padding:13px 16px 0;font-size:19px}
+.board .row,.board .gap{position:absolute;left:0;right:0;top:calc(var(--H) + var(--y) + 2px);height:calc(var(--h) - 4px);box-sizing:border-box;margin:0;overflow:hidden}
+.board .row[data-pcoff]{display:none}
+.board .row[data-short]{padding-top:6px;padding-bottom:4px}.board .row[data-short] p{display:none}
+.board .row{display:block;padding:8px 12px;border:1px solid var(--line);border-left:4px solid var(--dc);border-radius:10px;background:#fffdf8}
+.board .row.hl{margin:0;padding:8px 12px;background:#f8ead3;border-color:#efd9b5;border-left-color:var(--dc)}
+.board .row>div:first-child{float:left;margin-right:9px}
 .board .row small{display:none}
-.board .tm{font-size:13px;padding:2px 6px 1px;border-radius:5px}
-.board .row b{font-size:15px;line-height:1.35}
-.board .row p{font-size:13px;margin-top:3px;clear:left}
-.board .row .chips{clear:left;margin-top:6px}.board .row .chips span{font-size:12px;padding:2px 8px}
-.board .row .state{font-size:11px}
-#time .board .row .sublink,#time .row .sublink{font-size:12.5px;clear:left;display:block}
-.board .gap{display:flex;align-items:center;justify-content:center;border-radius:8px;background:repeating-linear-gradient(135deg,rgba(234,223,200,.55) 0 8px,transparent 8px 16px);color:#b8a493;font:700 14px "Paperlogy",sans-serif;letter-spacing:.2em}
+.board .tm{font-size:15px;padding:3px 7px 1px;border-radius:6px}
+.board .row b{font-size:18px;line-height:1.4}
+.board .row p{font-size:14.5px;margin-top:4px;clear:left;line-height:1.45}
+.board .row .chips{clear:left;margin-top:8px}.board .row .chips span{font-size:13.5px;padding:3px 10px}
+.board .row .state{font-size:12px}
+#time .board .row .sublink{font-size:14px;clear:left;display:block;margin-top:6px}
+.board .gap{display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--cream);border:1.5px dashed #e3cfae;color:var(--sub);font:700 18px "GmarketSans",sans-serif}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -926,33 +928,33 @@ footer{grid-column:1/-1}
 <button role="tab" aria-selected="false" aria-controls="d2" id="t2" tabindex="-1">둘째 날<small>1.15 금</small></button>
 <button role="tab" aria-selected="false" aria-controls="d3" id="t3" tabindex="-1">셋째 날<small>1.16 토</small></button>
 </div>
-<div class="axis" aria-hidden="true"><span style="--s:540">09:00</span><span style="--s:600">10:00</span><span style="--s:660">11:00</span><span style="--s:720">12:00</span><span style="--s:780">13:00</span><span style="--s:840">14:00</span><span style="--s:900">15:00</span><span style="--s:960">16:00</span><span style="--s:1020">17:00</span><span style="--s:1080">18:00</span><span style="--s:1140">19:00</span><span style="--s:1200">20:00</span><span style="--s:1260">21:00</span><span style="--s:1320">22:00</span><span style="--s:1380">23:00</span></div>
+<div class="axis" aria-hidden="true"><span style="--y:0px">09:00</span><span style="--y:140px">10:00</span><span style="--y:212px">11:00</span><span style="--y:284px">12:00</span><span style="--y:356px">13:00</span><span style="--y:428px">14:00</span><span style="--y:500px">15:00</span><span style="--y:572px">16:00</span><span style="--y:644px">17:00</span><span style="--y:716px">18:00</span><span style="--y:788px">19:00</span><span style="--y:860px">20:00</span><span style="--y:932px">21:00</span><span style="--y:1004px">22:00</span><span style="--y:1076px">23:00</span></div>
 <div class="day" id="d1" role="tabpanel" aria-labelledby="t1" data-h="첫째 날 · 1.14 목">
-<div class="gap" style="--s:540;--e:720" aria-hidden="true">도착 전</div>
-<div style="--s:720;--e:870" class="row"><div><span class="tm d">12:00</span><small>~14:30</small></div><div><b>입회</b><p>숙소 입실은 14시부터예요</p></div></div>
-<div style="--s:870;--e:930" class="row hl"><div><span class="tm d">14:30</span><small>~15:30</small></div><div><b>오프닝 세레머니</b><p>말씀 · 최한규 목사 (참누리교회)</p></div></div>
-<div style="--s:930;--e:1050" class="row"><div><span class="tm d">15:30</span><small>~17:30</small></div><div><b>아이스브레이킹 · 조별모임</b><p>이보연 간사</p></div></div>
-<div style="--s:1050;--e:1140" class="row"><div><span class="tm d">17:30</span><small>~19:00</small></div><div><b>저녁식사</b></div></div>
-<div style="--s:1140;--e:1320" class="row hl"><div><span class="tm d">19:00</span><small>~22:00</small></div><div><b>저녁 경건회<span class="state">안성복 목사</span></b><div class="chips"><span>찬양</span><span>말씀</span><span>기도회</span></div></div></div>
-<div style="--s:1320;--e:1380" class="row"><div><span class="tm d">22:00</span><small>~23:00</small></div><div><b>하루를 돌아보며</b></div></div>
+<div class="gap" style="--s:540;--e:720;--y:0px;--h:284px" aria-hidden="true">대회 장소로</div>
+<div style="--s:720;--e:870;--y:284px;--h:180px" class="row"><div><span class="tm d">12:00</span><small>~14:30</small></div><div><b>입회</b><p>숙소 입실은 14시부터예요</p></div></div>
+<div style="--s:870;--e:930;--y:464px;--h:72px" class="row hl"><div><span class="tm d">14:30</span><small>~15:30</small></div><div><b>오프닝 세레머니</b><p>말씀 · 최한규 목사 (참누리교회)</p></div></div>
+<div style="--s:930;--e:1050;--y:536px;--h:144px" class="row"><div><span class="tm d">15:30</span><small>~17:30</small></div><div><b>아이스브레이킹 · 조별모임</b><p>이보연 간사</p></div></div>
+<div style="--s:1050;--e:1140;--y:680px;--h:108px" class="row"><div><span class="tm d">17:30</span><small>~19:00</small></div><div><b>저녁식사</b></div></div>
+<div style="--s:1140;--e:1320;--y:788px;--h:216px" class="row hl"><div><span class="tm d">19:00</span><small>~22:00</small></div><div><b>저녁 경건회<span class="state">안성복 목사</span></b><div class="chips"><span>찬양</span><span>말씀</span><span>기도회</span></div></div></div>
+<div style="--s:1320;--e:1380;--y:1004px;--h:72px" class="row"><div><span class="tm d">22:00</span><small>~23:00</small></div><div><b>하루를 돌아보며</b></div></div>
 </div>
 <div class="day" id="d2" role="tabpanel" aria-labelledby="t2" data-h="둘째 날 · 1.15 금" hidden>
-<div style="--s:540;--e:570" class="row"><div><span class="tm d">09:00</span></div><div><b>기상 · 아침 식사 · 숙소 정리</b></div></div>
-<div style="--s:570;--e:600" class="row"><div><span class="tm d">09:30</span><small>~10:00</small></div><div><b>고요한 아침 거룩한 말씀</b><p>조별 QT</p></div></div>
-<div style="--s:600;--e:720" class="row hl"><div><span class="tm d">10:00</span><small>~12:00</small></div><div><b>이심전심 토크콘서트</b><p>정혜정 간사</p></div></div>
-<div style="--s:720;--e:840" class="row"><div><span class="tm d">12:00</span><small>~14:00</small></div><div><b>점심 식사</b><a class="sublink" href="#teach">13:00–14:30 교사세미나 <span style="white-space:nowrap">(교사·교역자)&nbsp;→</span></a></div></div>
-<div style="--s:840;--e:960" class="row"><div><span class="tm d">14:00</span><small>~16:00</small></div><div><b>SFC 박람회</b></div></div>
-<div style="--s:960;--e:1050" class="row hl"><div><span class="tm d">16:00</span><small>~17:30</small></div><div><b>선택특강</b><div class="chips"><span>AI와 윤리</span><span>진로</span><span>공동체</span></div></div></div>
-<div style="--s:1050;--e:1140" class="row"><div><span class="tm d">17:30</span><small>~19:00</small></div><div><b>저녁식사 · 정기대회</b><p>지방별로 모여 정기대회를 진행해요</p></div></div>
-<div style="--s:1140;--e:1320" class="row hl"><div><span class="tm d">19:00</span><small>~22:00</small></div><div><b>저녁 경건회<span class="state">안성복 목사</span></b><div class="chips"><span>찬양</span><span>말씀</span><span>기도회</span></div></div></div>
-<div style="--s:1320;--e:1380" class="row"><div><span class="tm d">22:00</span><small>~23:00</small></div><div><b>교회별 모임</b></div></div>
+<div data-short style="--s:540;--e:570;--y:0px;--h:70px" class="row"><div><span class="tm d">09:00</span></div><div><b>기상 · 아침 식사 · 숙소 정리</b></div></div>
+<div data-short style="--s:570;--e:600;--y:70px;--h:70px" class="row"><div><span class="tm d">09:30</span><small>~10:00</small></div><div><b>고요한 아침 거룩한 말씀</b><p>조별 QT</p></div></div>
+<div style="--s:600;--e:720;--y:140px;--h:144px" class="row hl"><div><span class="tm d">10:00</span><small>~12:00</small></div><div><b>이심전심 토크콘서트</b><p>정혜정 간사</p></div></div>
+<div style="--s:720;--e:840;--y:284px;--h:144px" class="row"><div><span class="tm d">12:00</span><small>~14:00</small></div><div><b>점심 식사</b><a class="sublink" href="#teach">13:00–14:30 교사세미나 <span style="white-space:nowrap">(교사·교역자)&nbsp;→</span></a></div></div>
+<div style="--s:840;--e:960;--y:428px;--h:144px" class="row"><div><span class="tm d">14:00</span><small>~16:00</small></div><div><b>SFC 박람회</b></div></div>
+<div style="--s:960;--e:1050;--y:572px;--h:108px" class="row hl"><div><span class="tm d">16:00</span><small>~17:30</small></div><div><b>선택특강</b><div class="chips"><span>AI와 윤리</span><span>진로</span><span>공동체</span></div></div></div>
+<div style="--s:1050;--e:1140;--y:680px;--h:108px" class="row"><div><span class="tm d">17:30</span><small>~19:00</small></div><div><b>저녁식사 · 정기대회</b><p>지방별로 모여 정기대회를 진행해요</p></div></div>
+<div style="--s:1140;--e:1320;--y:788px;--h:216px" class="row hl"><div><span class="tm d">19:00</span><small>~22:00</small></div><div><b>저녁 경건회<span class="state">안성복 목사</span></b><div class="chips"><span>찬양</span><span>말씀</span><span>기도회</span></div></div></div>
+<div style="--s:1320;--e:1380;--y:1004px;--h:72px" class="row"><div><span class="tm d">22:00</span><small>~23:00</small></div><div><b>교회별 모임</b></div></div>
 </div>
 <div class="day" id="d3" role="tabpanel" aria-labelledby="t3" data-h="셋째 날 · 1.16 토" hidden>
-<div style="--s:540;--e:570" class="row"><div><span class="tm d">09:00</span></div><div><b>기상 · 아침 식사 · 숙소 정리</b></div></div>
-<div style="--s:570;--e:600" class="row"><div><span class="tm d">09:30</span><small>~10:00</small></div><div><b>고요한 아침 거룩한 말씀</b><p>조별 QT</p></div></div>
-<div style="--s:600;--e:720" class="row hl"><div><span class="tm d">10:00</span><small>~12:00</small></div><div><b>클로징 세레머니 : 찬양축제</b><p>말씀 · 이비오 간사 (전라지부 책임) · feat. 더하심</p></div></div>
-<div style="--s:720;--e:750" class="row"><div><span class="tm d">12:00</span></div><div><b>집으로</b></div></div>
-<div class="gap" style="--s:750;--e:1380" aria-hidden="true">귀가</div>
+<div data-short style="--s:540;--e:570;--y:0px;--h:70px" class="row"><div><span class="tm d">09:00</span></div><div><b>기상 · 아침 식사 · 숙소 정리</b></div></div>
+<div data-short style="--s:570;--e:600;--y:70px;--h:70px" class="row"><div><span class="tm d">09:30</span><small>~10:00</small></div><div><b>고요한 아침 거룩한 말씀</b><p>조별 QT</p></div></div>
+<div style="--s:600;--e:720;--y:140px;--h:144px" class="row hl"><div><span class="tm d">10:00</span><small>~12:00</small></div><div><b>클로징 세레머니 : 찬양축제</b><p>말씀 · 이비오 간사 (전라지부 책임) · feat. 더하심</p></div></div>
+<div data-pcoff style="--s:720;--e:750;--y:284px;--h:36px" class="row"><div><span class="tm d">12:00</span></div><div><b>집으로</b></div></div>
+<div class="gap" style="--s:720;--e:1380;--y:284px;--h:792px" aria-hidden="true">집으로</div>
 </div>
 </section>
 
