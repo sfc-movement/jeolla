@@ -2,6 +2,7 @@
 
 최신 기록이 맨 위. 형식: `날짜 · 누가 · 무엇을`
 
+- 2026-12-18 · Claude · PC 타임테이블을 시간 눈금 달력형으로(각 .row의 --s/--e 분 단위, 1분=1.4px, 09~23시). 첫날 오전 '도착 전'·셋째 날 오후 '귀가' 빗금칸. 모바일 탭은 그대로
 - 2026-12-18 · Claude · hanrimrnf-star/sfc-jeonbuk(winter-2027/)에서 sfc-movement/jeolla(winter/)로 이전, 공유 미리보기(og) 주소 변경
 - 2026-12-18 · Claude · 온라인 입회를 선입회 기간(2026-12-21 00:00 ~ 2027-01-03 23:59 KST)에만 열리게 함. 화면(#apgate 안내로 대체)과 Code.gs(OPEN_AT 추가, not_open 오류) 둘 다. 주소 뒤 ?preview 로 기간 밖에도 화면 미리보기 가능(서버는 여전히 막음). Apps Script 새 버전 배포 필요
 - 2026-12-18 · Claude · 선택특강 묶음에 작년 특강 사진(img/p-lecture.jpg) 추가 — 소개 문구와 주제 카드 사이
