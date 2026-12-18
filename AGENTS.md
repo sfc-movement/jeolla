@@ -14,7 +14,7 @@
 
 ## 이전 기록
 - 2026-12-18 hanrimrnf-star/sfc-jeonbuk 의 `winter-2027/` 폴더에서 이 저장소 `winter/`로 옮겨 옴.
-  옛 주소(hanrimrnf-star.github.io/sfc-jeonbuk/winter-2027/)는 새 주소로 넘겨 주는 연결 페이지만 남김. 그쪽은 고치지 않기.
+  옛 주소(hanrimrnf-star.github.io/sfc-jeonbuk/winter-2027/)는 지웠음(연결 페이지 없음).
 
 ## 함께 일하는 방식 (꼭 지키기)
 1. **GitHub 저장소가 유일한 원본입니다.** 다른 곳(로컬 사본, claude.ai 아티팩트 등)의 파일로 덮어쓰지 않습니다.
