@@ -173,6 +173,7 @@ function testNotify() {
 /* ───────── 통계 탭 (전체) ───────── */
 // 모두 수식이라 '명단' 탭이 바뀌면 바로 다시 계산돼요. (메일로 받은 원서를 명단 탭에 직접 붙여 넣어도 반영)
 
+// 참가 교회 수: COUNTUNIQUE는 FILTER의 '일치 없음' 오류까지 1로 세므로 ROWS(UNIQUE())를 씀 (2026-12-24 수정)
 var STATS_MARK = '■ 전체 요약';
 
 function statsTab_(rebuild) {
@@ -205,7 +206,7 @@ function statsTab_(rebuild) {
     '=COUNTIF(' + I + ',"교*")', '=SUM(E3:E6)']);
   sh.getRange(7, 4, 1, 2).setFontWeight('bold').setBackground('#fbf5ea');
   box(7, ['교회·금액', ''], ['참가 교회', '선입금 합계(원)', '중복 의심'], [
-    '=IFERROR(COUNTUNIQUE(FILTER(' + C + ',' + F + '<>"")),0)', '=B5*' + FEE, '=COUNTIF(' + M + ',"중복 의심")']);
+    '=IFERROR(ROWS(UNIQUE(FILTER(' + C + ',' + F + '<>""))),0)', '=B5*' + FEE, '=COUNTIF(' + M + ',"중복 의심")']);
   sh.getRange(4, 8).setNumberFormat('#,##0');
   sh.getRange(9, 1).setFormula('=IF(B5=E7,"","※ 성별 합계와 구분 합계가 달라요. 명단 탭의 성별·구분 칸을 확인해 주세요.")').setFontColor('#a82424');
 
@@ -234,7 +235,7 @@ function statsTab_(rebuild) {
     var cond = pname === '노회 미기재' ? N + ',""' : N + ',$A' + r;
     var flt = pname === '노회 미기재' ? '(' + N + '="")*(' + F + '<>"")' : N + '=$A' + r;
     return [
-      '=IFERROR(COUNTUNIQUE(FILTER(' + C + ',' + flt + ')),0)',
+      '=IFERROR(ROWS(UNIQUE(FILTER(' + C + ',' + flt + '))),0)',
       '=COUNTIFS(' + cond + ',' + F + ',"?*")',
       '=COUNTIFS(' + cond + ',' + G + ',"남")',
       '=COUNTIFS(' + cond + ',' + G + ',"여")',
